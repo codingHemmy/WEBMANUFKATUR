@@ -1,0 +1,84 @@
+.footer {
+    padding: 80px 0 20px;
+    background: var(--bg-deep);
+    border-top: 1px solid var(--border);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 40vh;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 80px;
+}
+
+.cta {
+    font-family: var(--font-hero);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--text-main);
+    max-width: 600px;
+    letter-spacing: -0.02em;
+}
+
+.accent {
+    color: var(--text-secondary);
+}
+
+.contactInfo {
+    text-align: right;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.links {
+    display: flex;
+    gap: 30px;
+}
+
+.link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.link:hover {
+    color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+    .top {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .contactInfo {
+        text-align: left;
+    }
+
+    .bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}

@@ -1,0 +1,130 @@
+.chromaGrid {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    border-radius: 0px;
+    /* Sharp corners for Ice Cold look */
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: border-color 0.3s ease;
+    cursor: none;
+    /* Custom cursor handles this */
+    background: var(--bg-deep);
+    /* Fallback */
+}
+
+.item:hover {
+    border-color: var(--card-border);
+}
+
+.spotlightLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.item:hover .spotlightLayer {
+    opacity: 1;
+}
+
+.contentLayer {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.image {
+    width: 100%;
+    height: 200px;
+    /* Fixed height for image */
+    object-fit: cover;
+    border-radius: 0px;
+    /* Sharp */
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.item:hover .image {
+    filter: grayscale(0%);
+}
+
+.footer {
+    position: relative;
+    z-index: 10;
+    padding: 12px;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    background: rgba(2, 4, 8, 0.9);
+    border-top: 1px solid var(--border);
+}
+
+.title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-family: var(--font-hero);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+.handle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    text-align: right;
+    font-family: 'Courier New', monospace;
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.85;
+    color: var(--text-secondary);
+}
+
+.location {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+    background: rgba(0, 0, 0, 0.001);
+    backdrop-filter: grayscale(1) brightness(0.8);
+    -webkit-backdrop-filter: grayscale(1) brightness(0.8);
+}
+
+.fadeLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.001);
+    backdrop-filter: grayscale(1) brightness(0.8);
+    -webkit-backdrop-filter: grayscale(1) brightness(0.8);
+}
